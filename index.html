@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Enseignants - Enregistrement</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-formulaire {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-formulaire:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-formulaire.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-liste {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-liste:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-liste.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .iframe-container {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-iframe {
+            height: 900px;
+        }
+
+        .sheet-iframe {
+            height: 700px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .info-box p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .form-iframe {
+                height: 800px;
+            }
+
+            .sheet-iframe {
+                height: 600px;
+            }
+        }
+
+        .loading-text {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.1em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Audit Enseignants</h1>
+            <p>Enregistrement et consultation de la liste</p>
+        </div>
+
+        <div class="content">
+            <div class="button-group">
+                <button class="btn btn-formulaire active" onclick="afficherSection('formulaire')">
+                    📝 S'enregistrer
+                </button>
+                <button class="btn btn-liste" onclick="afficherSection('liste')">
+                    👁️ Voir la liste
+                </button>
+            </div>
+
+            <!-- SECTION FORMULAIRE -->
+            <div id="formulaire" class="section active">
+                <div class="info-box">
+                    <p><strong>📌 Attention :</strong> Veuillez remplir ce formulaire pour vous enregistrer. Après validation, vous pourrez consulter la liste pour voir votre numéro d'ordre.</p>
+                </div>
+                
+                <iframe 
+                    class="iframe-container form-iframe"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSeduTZj3Ak7x7ET3eN1BgnOmOJQzFvY7-qNW81k3ric02XE_g/viewform?usp=pp_url"
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0">
+                    Chargement du formulaire...
+                </iframe>
+            </div>
+
+            <!-- SECTION LISTE -->
+            <div id="liste" class="section">
+                <div class="info-box">
+                    <p><strong>✓ Liste des inscrits :</strong> Consultez cette liste pour trouver votre nom et voir votre numéro d'ordre. Chaque numéro correspond à votre position de passage pour l'audit.</p>
+                </div>
+
+                <div class="loading-text">
+                    ⏳ Chargement de la feuille...
+                </div>
+
+                <iframe 
+                    class="iframe-container sheet-iframe"
+                    src="https://docs.google.com/spreadsheets/d/1PZVgu3Uuz7Qit0jzLMguMuZlYvIPvGGYOr2MDWH1eo4/edit?usp=drivesdk"
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0">
+                    Chargement de la liste...
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function afficherSection(section) {
+            // Masquer toutes les sections
+            document.getElementById('formulaire').classList.remove('active');
+            document.getElementById('liste').classList.remove('active');
+
+            // Retirer la classe active de tous les boutons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Afficher la section sélectionnée
+            document.getElementById(section).classList.add('active');
+
+            // Ajouter la classe active au bouton cliqué
+            event.target.classList.add('active');
+        }
+
+        // Au démarrage, s'assurer que le formulaire est affiché
+        window.addEventListener('load', function() {
+            afficherSection('formulaire');
+        });
+    </script>
+</body>
+</html>
